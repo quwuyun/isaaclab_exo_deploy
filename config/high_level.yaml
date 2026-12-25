@@ -1,0 +1,34 @@
+# 策略频率由 ONNX metadata 中的 physics_dt 和 decimation 计算
+model:
+  path: models/exo_policy_dr.onnx
+  input_dim: 43
+  output_dim: 2
+
+# 相对同一调度起点的偏移ms，各线程按自己的周期运行
+phase_ms:
+  perception: 0.0
+  policy: 0.5
+  transport: 1.5
+
+observation:
+  rate_hz: 100.0
+
+safety:
+  max_observation_age_ms: 40.0
+  max_command_age_ms: 40.0
+  torque_limit_nm: 5.0
+  torque_filter_alpha: 1.0  # 一阶低通的当前力矩权重，范围 (0, 1]，1 表示不滤波
+
+transport:
+  host: 127.0.0.1
+  port: 9000
+  send_hz: 60.0
+  feedback:
+    enabled: false
+    host: 0.0.0.0
+    port: 9001
+
+logging:
+  enabled: true
+  rate_hz: 120.0
+  directory: logs/high_level

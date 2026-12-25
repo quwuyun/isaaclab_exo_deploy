@@ -1,0 +1,13 @@
+.venv/
+.vscode/
+.idea/
+.DS_Store
+.cache/
+__pycache__/
+*.py[cod]
+
+logs/
+test/
+tests/
+third_partys/
+
