@@ -10,4 +10,4 @@ __pycache__/
 test/
 tests/
 /third_partys/*
-
+!/third_partys/README.md
