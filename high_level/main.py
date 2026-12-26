@@ -90,9 +90,9 @@ class HighLevelProcess:
                     first_deadline = self.t0_ns / 1e9 + self.phase_ms[name] / 1000
                     target = partial(worker.run, first_deadline=first_deadline)
                 threads[name] = self.supervisor.start(name, target)
-            self.supervisor.wait()
+            self.supervisor.wait()  # 主线程等待停止请求，遇到异常进入finally块
         finally:
-            self.supervisor.stop.set()
+            self.supervisor.stop.set()  # stop被设置为True，所有线程退出循环
             logger_thread = threads.pop("logging", None)
             for thread in threads.values():
                 thread.join()

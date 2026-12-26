@@ -74,7 +74,8 @@ class Supervisor:
 
     def wait(self) -> None:
         try:
-            self.stop.wait()
+            while not self.stop.wait(timeout=0.1):  # 等待100ms后返回false重新进入下一轮等待
+                pass
         except KeyboardInterrupt:
             self.stop.set()
 
