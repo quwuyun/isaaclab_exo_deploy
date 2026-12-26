@@ -6,8 +6,10 @@
 __pycache__/
 *.py[cod]
 
-/logs/*
 test/
 tests/
+
+/logs/*
+!/logs/__init__.py
 /third_partys/*
-!/third_partys/README.md
+!/third_partys/__init__.py
